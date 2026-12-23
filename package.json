@@ -1,0 +1,34 @@
+{
+  "name": "interview-island-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Chrome MV3 Dynamic Island Teleprompter for Live & One-Way Video Interviews",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && vite build --config vite.content.config.ts && node scripts/postbuild.mjs",
+    "bridge": "node scripts/openbot-bridge.mjs",
+    "desktop": "pnpm build && electron desktop/main.cjs",
+    "desktop:run": "electron desktop/main.cjs",
+    "desktop:register": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/register-protocol.ps1 && node scripts/setup-native-host.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/chrome": "^0.0.317",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^45.8.2",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

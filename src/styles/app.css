@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #fafafa;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle Clerk/Efferd dot-grid backdrop utility */
+.efferd-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Efferd settings-8 radial top-left sheen */
+.efferd-sheen {
+  background-image: radial-gradient(40% 100% at 10% 0%, rgba(255, 255, 255, 0.055), transparent);
+}
+
+/* Stealth scrollbar: scrollable with wheel/touch/keys without visible scrollbar clutter */
+.stealth-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.stealth-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Clerk-style recessed input polish */
+.clerk-input {
+  background-color: rgba(9, 9, 11, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.clerk-input:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.clerk-input:focus {
+  border-color: rgba(139, 92, 246, 0.65);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16), inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  outline: none;
+}

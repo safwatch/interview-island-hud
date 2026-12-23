@@ -1,0 +1,12 @@
+{
+  "id": "interview-island-addon",
+  "name": "Interview Island — Webcam Teleprompter Add-on",
+  "version": "1.0.0",
+  "type": "openbot-chrome-extension-addon",
+  "bridge": {
+    "command": "pnpm bridge",
+    "baseUrl": "http://127.0.0.1:4177/v1",
+    "healthEndpoint": "http://127.0.0.1:4177/v1/health"
+  },
+  "agentBlueprint": "./openbot-addon/interview-island-coach.md"
+}

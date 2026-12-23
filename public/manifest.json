@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "Interview Island — Teleprompter HUD",
+  "version": "1.0.0",
+  "description": "Local Dynamic Island teleprompter under your webcam with real-time AI talking points, DOM question reading, and live speech capture.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api.groq.com/*",
+    "https://openrouter.ai/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Interview Island",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-island": {
+      "suggested_key": {
+        "default": "Alt+I"
+      },
+      "description": "Show or hide the Interview Island teleprompter"
+    },
+    "read-page-question": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "Read question from current page and generate talking points"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "playground.html",
+        "hud.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

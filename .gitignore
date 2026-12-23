@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.local-settings.json
+native-host/launch.cmd
+native-host/*.json
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
